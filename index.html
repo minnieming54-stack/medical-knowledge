@@ -1,12 +1,118 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A medical digital library for medical students."><title>Medical Knowledge | Academic Library</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/styles.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Medical Knowledge — an academic medical library for medical students.">
+  <title>Medical Knowledge | Academic Medical Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
 <body>
-<header class="site-header"><a class="brand" href="#"><span class="brand-mark">M</span><span><strong>MEDICAL KNOWLEDGE</strong><small>THE ACADEMIC LIBRARY</small></span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button><nav class="main-nav" id="mainNav"><a class="active" href="#home">Home</a><a href="#specialties">Specialties</a><a href="#library">Resource library</a><a href="#videos">Video lectures</a><a href="#about">About</a></nav></header>
-<main>
-<section class="hero" id="home"><div class="hero-copy"><p class="eyebrow">A RESOURCE FOR THE NEXT GENERATION OF PHYSICIANS</p><h1>Knowledge is the<br><em>foundation</em> of care.</h1><p class="hero-text">Explore a curated collection of medical learning resources, clinical references and teaching materials — all in one place.</p><a class="primary-button" href="#library">Explore the library <span>→</span></a></div><div class="hero-aside"><div class="hero-seal">MK</div><p>LEARN<br>UNDERSTAND<br>PRACTICE</p><span class="hero-line"></span><small>MEDICAL DIGITAL LIBRARY</small></div></section>
-<section class="search-section"><div class="search-heading"><div><p class="eyebrow">FIND WHAT YOU NEED</p><h2>Search the collection</h2></div><p>Search titles, topics, specialties and keywords.</p></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Try ECG, pneumonia or neonatal jaundice..." autocomplete="off"><kbd>SEARCH</kbd></label><div class="filter-row" id="typeFilters"><button class="filter-chip selected" data-type="all">All resources</button><button class="filter-chip" data-type="pdf">PDF</button><button class="filter-chip" data-type="video">Video</button><button class="filter-chip" data-type="guideline">Guidelines</button><button class="filter-chip" data-type="textbook">Textbooks</button><button class="filter-chip" data-type="lecture">Lectures</button><button class="filter-chip" data-type="case">Cases</button><button class="filter-chip" data-type="osce">OSCE</button><button class="filter-chip" data-type="mcq">MCQ</button><button class="filter-chip" data-type="infographic">Infographics</button></div></section>
-<section class="section" id="specialties"><div class="section-heading"><div><p class="eyebrow">EXPLORE BY DISCIPLINE</p><h2>Medical specialties</h2></div><a class="text-link" href="#library">Browse all resources →</a></div><div class="specialty-grid" id="specialtyGrid"></div></section>
-<section class="section library-section" id="library"><div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Featured resources</h2></div><span class="result-count" id="resultCount">Loading resources…</span></div><div class="resource-grid" id="resourceGrid"></div><p class="empty-state" id="emptyState" hidden>No resources match your search. Try another keyword or filter.</p><p class="demo-note">Preview content is illustrative. Real library records and Google Drive / YouTube links will be added through the Admin system in a later phase.</p></section>
-<section class="video-band" id="videos"><div><p class="eyebrow">WATCH · REVIEW · REINFORCE</p><h2>Learning continues<br>beyond the page.</h2><p>Video lectures will be organized by specialty and topic, with links to their original YouTube sources.</p></div><div class="video-symbol"><span>▶</span><small>VIDEO<br>LECTURES</small></div></section>
-<section class="about-section" id="about"><p class="eyebrow">OUR PURPOSE</p><h2>A more organized way<br>to learn medicine.</h2><p>Medical Knowledge is designed as a central directory for medical learning resources. It helps students discover materials by specialty, topic and resource type while the original files remain with their source providers.</p></section>
-</main><footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">M</span><span><strong>MEDICAL KNOWLEDGE</strong><small>THE ACADEMIC LIBRARY</small></span></a><p>For educational purposes. Always verify clinical information against current guidelines and authoritative sources.</p><span>© <span id="year"></span> Medical Knowledge</span></footer><script src="assets/app.js"></script></body></html>
+<header class="topbar">
+  <a class="identity" href="#home" aria-label="Medical Knowledge home">
+    <span class="monogram">M</span>
+    <span class="identity-copy"><strong>MEDICAL KNOWLEDGE</strong><small>THE ACADEMIC MEDICAL LIBRARY</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="navigation">
+    <a href="#years">Study years</a><a href="#levels">Training levels</a><a href="#specialties">Specialties</a><a href="#library">Library</a>
+  </nav>
+  <a class="admin-link" href="#admin-note">Admin <span>↗</span></a>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">A CURATED SPACE FOR MEDICAL EDUCATION</p>
+      <h1>Explore. Learn.<br><em>Practice.</em></h1>
+      <p class="hero-description">Your central library for medical knowledge, clinical learning and academic resources — organized around the way medical students learn.</p>
+      <a class="hero-button" href="#library">Explore the library <span>→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+      <div class="art-center"><span>MK</span><small>LEARN · UNDERSTAND · PRACTICE</small></div>
+      <div class="art-caption">MEDICAL<br>KNOWLEDGE</div>
+    </div>
+  </section>
+
+  <section class="search-wrap" aria-label="Search resources">
+    <div class="search-heading"><div><p class="eyebrow">FIND YOUR NEXT RESOURCE</p><h2>Search the library</h2></div><p>Search across titles, topics, years, specialties and resource types.</p></div>
+    <label class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Search ECG, anatomy, pneumonia, OSCE..." autocomplete="off"><kbd>SEARCH</kbd></label>
+    <div class="search-hint">Try a topic, specialty, study year or resource format.</div>
+  </section>
+
+  <section class="section" id="years">
+    <div class="section-head"><div><p class="eyebrow">FOLLOW YOUR CURRICULUM</p><h2>Browse by study year</h2><p class="section-intro">Find resources relevant to your current stage of medical school.</p></div><span class="section-index">01 / STUDY YEARS</span></div>
+    <div class="year-grid" id="yearGrid">
+      <button class="year-card" data-year="1"><span>01</span><strong>YEAR 1</strong><small>Foundations</small></button>
+      <button class="year-card" data-year="2"><span>02</span><strong>YEAR 2</strong><small>Preclinical learning</small></button>
+      <button class="year-card" data-year="3"><span>03</span><strong>YEAR 3</strong><small>Clinical transition</small></button>
+      <button class="year-card" data-year="4"><span>04</span><strong>YEAR 4</strong><small>Clinical practice</small></button>
+      <button class="year-card" data-year="5"><span>05</span><strong>YEAR 5</strong><small>Advanced clinical</small></button>
+      <button class="year-card" data-year="6"><span>06</span><strong>YEAR 6</strong><small>Preparation for practice</small></button>
+    </div>
+  </section>
+
+  <section class="level-section" id="levels">
+    <div class="section section-inner">
+      <div class="section-head"><div><p class="eyebrow">EXPLORE BY LEARNING STAGE</p><h2>Browse by training level</h2><p class="section-intro">A second pathway that follows the structure of your existing learning collection.</p></div><span class="section-index">02 / TRAINING LEVELS</span></div>
+      <div class="level-grid" id="levelGrid">
+        <button class="level-card" data-level="Preclinical"><span class="level-number">A</span><span><strong>Preclinical</strong><small>Basic sciences and foundations</small></span><b>↗</b></button>
+        <button class="level-card" data-level="Clinical"><span class="level-number">B</span><span><strong>Clinical</strong><small>Clinical subjects and clerkships</small></span><b>↗</b></button>
+        <button class="level-card" data-level="Internist"><span class="level-number">C</span><span><strong>Internist</strong><small>Clinical practice and review</small></span><b>↗</b></button>
+        <button class="level-card" data-level="Resident MED"><span class="level-number">D</span><span><strong>Resident MED</strong><small>Advanced medical learning</small></span><b>↗</b></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specialties">
+    <div class="section-head"><div><p class="eyebrow">LEARN ACROSS DISCIPLINES</p><h2>Browse by specialty</h2><p class="section-intro">Explore a subject in depth, regardless of study year.</p></div><span class="section-index">03 / SPECIALTIES</span></div>
+    <div class="specialty-grid" id="specialtyGrid">
+      <button data-specialty="Internal Medicine">Internal Medicine <span>→</span></button>
+      <button data-specialty="Surgery">Surgery <span>→</span></button>
+      <button data-specialty="Pediatrics">Pediatrics <span>→</span></button>
+      <button data-specialty="Obstetrics & Gynecology">Obstetrics &amp; Gynecology <span>→</span></button>
+      <button data-specialty="Emergency Medicine">Emergency Medicine <span>→</span></button>
+      <button data-specialty="Psychiatry">Psychiatry <span>→</span></button>
+      <button data-specialty="Neurology">Neurology <span>→</span></button>
+      <button data-specialty="Radiology">Radiology <span>→</span></button>
+      <button data-specialty="Anesthesiology">Anesthesiology <span>→</span></button>
+      <button data-specialty="Basic Sciences">Basic Sciences <span>→</span></button>
+    </div>
+  </section>
+
+  <section class="library-section" id="library">
+    <div class="section">
+      <div class="section-head"><div><p class="eyebrow">ONE COLLECTION · MANY WAYS TO EXPLORE</p><h2>Resource library</h2><p class="section-intro">Browse the collection by format, or combine filters with search.</p></div><span class="section-index">04 / RESOURCES</span></div>
+      <div class="filter-toolbar">
+        <div class="filter-label">RESOURCE TYPE</div>
+        <div class="type-filters" id="typeFilters">
+          <button class="active" data-type="all">All</button><button data-type="pdf">PDF</button><button data-type="video">Video</button><button data-type="guideline">Guideline</button><button data-type="textbook">Textbook</button><button data-type="lecture">Lecture</button><button data-type="case">Case</button><button data-type="osce">OSCE</button><button data-type="mcq">MCQ</button><button data-type="infographic">Infographic</button>
+        </div>
+        <button class="clear-filters" id="clearFilters">Clear filters ×</button>
+      </div>
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="results-heading"><strong id="resultCount">Resources</strong><span>DEMO COLLECTION</span></div>
+      <div class="resource-grid" id="resourceGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No resources found. Try changing your search or filters.</p>
+      <p class="demo-disclaimer">This is a design preview with illustrative sample records. Real Google Drive and YouTube links will be added through the Admin system after the database is connected.</p>
+    </div>
+  </section>
+
+  <section class="closing-band">
+    <div><p class="eyebrow">BUILT FOR THE JOURNEY THROUGH MEDICINE</p><h2>One library.<br><em>Every stage of learning.</em></h2></div>
+    <p>From foundational sciences to clinical practice, discover the resources you need — organized in a way that makes sense to you.</p>
+  </section>
+</main>
+
+<footer class="footer" id="admin-note">
+  <a class="identity footer-identity" href="#home"><span class="monogram">M</span><span class="identity-copy"><strong>MEDICAL KNOWLEDGE</strong><small>THE ACADEMIC MEDICAL LIBRARY</small></span></a>
+  <p>For educational purposes. Always verify clinical information against current guidelines and authoritative sources.</p>
+  <span>© <span id="year"></span> Medical Knowledge</span>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
