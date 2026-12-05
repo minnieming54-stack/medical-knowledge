@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse medical learning resources by study year or specialty.">
+  <title>Resource collection | Medical Knowledge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="browse">
+<header class="topbar"><a class="identity" href="index.html"><span class="monogram">M</span><span class="identity-copy"><strong>MEDICAL KNOWLEDGE</strong><small>THE ACADEMIC MEDICAL LIBRARY</small></span></a><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button><nav id="navigation"><a href="index.html#years">Study years</a><a href="index.html#specialties">Specialties</a><a href="index.html#library">Library</a></nav><a class="admin-link" href="index.html#admin-note">Admin <span>↗</span></a></header>
+<main><section class="browse-hero"><a class="back-link" href="index.html">← Back to library</a><p class="eyebrow">MEDICAL KNOWLEDGE COLLECTION</p><h1 id="browseTitle">Resource collection</h1><p id="browseSubtitle" class="browse-subtitle">Explore curated learning resources.</p></section>
+<section class="section browse-content"><div class="browse-tools"><label class="search-field"><span>⌕</span><input id="browseSearch" type="search" placeholder="Search within this collection..." autocomplete="off"><kbd>SEARCH</kbd></label><div class="filter-toolbar"><div class="filter-label">RESOURCE TYPE</div><div class="type-filters" id="browseTypes"><button class="active" data-browse-type="all">All</button><button data-browse-type="lecture">Lecture</button><button data-browse-type="pdf">PDF</button><button data-browse-type="guideline">Guideline</button><button data-browse-type="textbook">Textbook</button><button data-browse-type="video">Video</button><button data-browse-type="case">Case</button><button data-browse-type="osce">OSCE</button><button data-browse-type="mcq">MCQ</button><button data-browse-type="infographic">Infographic</button></div></div></div>
+<div class="results-heading"><strong id="browseCount">0 resources</strong><span>COLLECTION</span></div><div class="resource-grid" id="browseGrid"></div><p class="empty-state" id="browseEmpty" hidden>No resources found in this collection yet.</p><p class="demo-disclaimer">Sample records are illustrative placeholders. Clinical content and external links should be reviewed before publication.</p></section></main>
+<footer class="footer"><a class="identity footer-identity" href="index.html"><span class="monogram">M</span><span class="identity-copy"><strong>MEDICAL KNOWLEDGE</strong><small>THE ACADEMIC MEDICAL LIBRARY</small></span></a><p>For educational purposes. Always verify clinical information against current guidelines and authoritative sources.</p><span>© Medical Knowledge</span></footer>
+<script src="assets/app.js"></script></body></html>
