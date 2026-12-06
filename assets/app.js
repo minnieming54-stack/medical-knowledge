@@ -41,7 +41,11 @@ function renderBrowse(){
  else if(kind==="specialty"&&value){title=value;subtitle="Specialty collection · resources from across study years";rows=demoResources.filter(r=>r.specialties.includes(value));}
  else if(kind==="subject"&&value){
    const group=year4Groups.find(g=>g.id===value);
-   if(group){title=group.title;subtitle=group.subtitle+" · Year 4";rows=demoResources.filter(r=>r.years.includes(4)&&group.subjects.some(x=>r.specialties.includes(x)));}
+   if(value==="rural"||value==="family-research"){
+     title=value==="rural"?"Rural Medicine":"Family Medicine & Research";
+     subtitle=value==="rural"?"Year 4 · Select a learning section":"Year 4 · Select a subject area";
+   }
+   else if(group){title=group.title;subtitle=group.subtitle+" · Year 4";rows=demoResources.filter(r=>r.years.includes(4)&&group.subjects.some(x=>r.specialties.includes(x)));}
    else if(value==="family-medicine"||value==="research"){title=value==="family-medicine"?"Family Medicine":"Research";subtitle="Year 4 · Learning resources";rows=[];}
    else if(value.startsWith("rural-")){title=value==="rural-minor"?"Rural Medicine · Minor Topics":`Rural Medicine · ${value.replace("rural-major-","Major ")}`;subtitle="Year 4 · Rural Medicine";rows=[];}
    else {title="Collection not found";subtitle="Please return to the Medical Knowledge home page.";}
@@ -52,7 +56,7 @@ function renderBrowse(){
  if(isYear4){
    tools.hidden=true;
    const groupMarkup=year4Groups.map(g=>`<a class="subject-card" href="browse.html?kind=subject&value=${encodeURIComponent(g.id)}"><span class="subject-icon">${g.icon}</span><span class="subject-card-copy"><strong>${g.title}</strong><small>${g.subtitle}</small></span><span class="subject-arrow">↗</span></a>`).join("");
-   grid.innerHTML=`<div class="year4-intro"><p>Choose a subject to explore its topics and learning resources.</p></div><div class="subject-grid">${groupMarkup}</div><div class="year4-subsections"><h2>Inside Rural Medicine</h2><div class="subtopic-links">${[1,2,3,4].map(n=>`<a href="browse.html?kind=subject&value=rural-major-${n}">Major ${n} ↗</a>`).join("")}<a href="browse.html?kind=subject&value=rural-minor">Minor Topics ↗</a></div><h2>Family Medicine & Research</h2><div class="subtopic-links"><a href="browse.html?kind=subject&value=family-medicine">Family Medicine ↗</a><a href="browse.html?kind=subject&value=research">Research ↗</a></div></div>`;
+   grid.innerHTML=`<div class="year4-intro"><p>Choose a subject to explore its topics and learning resources.</p></div><div class="subject-grid">${groupMarkup}</div>`;
    count.textContent="6 subject groups";empty.hidden=true;
    const disclaimer=document.querySelector(".demo-disclaimer");if(disclaimer)disclaimer.textContent="Subject structure is ready. Sample resource records are illustrative placeholders; replace them with reviewed learning materials before publication.";
    return;
