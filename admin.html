@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d43">
+  <title>Admin Dashboard | Medical Knowledge</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span><b>MEDICAL KNOWLEDGE</b><small>ADMINISTRATION</small></span></a>
+    <div class="top-actions"><span id="session-label" class="muted">Not signed in</span><button id="signout-btn" class="button ghost hidden">Sign out</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="setup-panel" class="panel narrow">
+      <p class="eyebrow">INITIAL CONNECTION</p>
+      <h1>Connect your Supabase project</h1>
+      <p class="muted">Enter your Project URL and publishable/anon key. These are browser-safe values. Never enter your database password, service_role key, or secret key here.</p>
+      <form id="config-form" class="stack">
+        <label>Supabase Project URL<input id="project-url" type="url" placeholder="https://your-project.supabase.co" required></label>
+        <label>Publishable key / anon public key<textarea id="anon-key" rows="3" placeholder="sb_publishable_... or legacy anon JWT" required></textarea></label>
+        <button class="button primary" type="submit">Connect project</button>
+      </form>
+      <p id="config-message" class="notice" role="status"></p>
+      <details><summary>Where can I find these values?</summary><p>Supabase Dashboard → Project Settings → API. Copy the Project URL and the publishable key (or legacy anon public key). Do not copy the secret or service_role key.</p></details>
+    </section>
+
+    <section id="login-panel" class="panel narrow hidden">
+      <p class="eyebrow">ADMIN ACCESS</p>
+      <h1>Sign in</h1>
+      <p class="muted">Only an account listed in the database <code>admins</code> table can access management tools.</p>
+      <form id="login-form" class="stack">
+        <label>Email<input id="login-email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="notice" role="status"></p>
+      <button id="change-config" class="text-button">Change Supabase connection</button>
+    </section>
+
+    <section id="app-panel" class="hidden">
+      <div class="welcome">
+        <div><p class="eyebrow">CONTROL CENTER</p><h1>Admin Dashboard</h1><p class="muted">Manage the learning library without editing website code.</p></div>
+        <span class="secure-pill">Admin verified</span>
+      </div>
+      <nav class="tabs" aria-label="Admin sections">
+        <button class="tab active" data-tab="subjects">Subjects</button>
+        <button class="tab" data-tab="sections">Sections</button>
+        <button class="tab" data-tab="topics">Topics</button>
+        <button class="tab" data-tab="resources">Resources</button>
+      </nav>
+
+      <section id="tab-subjects" class="tab-content">
+        <div class="section-heading"><div><h2>Subjects</h2><p class="muted">Create and manage subjects under each study year.</p></div><button class="button primary" id="add-subject">+ Add subject</button></div>
+        <div class="filters"><label>Study year<select id="subject-year-filter"></select></label></div>
+        <div id="subjects-list" class="data-list"></div>
+      </section>
+
+      <section id="tab-sections" class="tab-content hidden">
+        <div class="section-heading"><div><h2>Sections</h2><p class="muted">Each subject can have the four standard sections and its own custom sections.</p></div><button class="button primary" id="add-section">+ Add section</button></div>
+        <div class="filters"><label>Subject<select id="section-subject-filter"></select></label></div>
+        <div id="sections-list" class="data-list"></div>
+      </section>
+
+      <section id="tab-topics" class="tab-content hidden">
+        <div class="section-heading"><div><h2>Topics</h2><p class="muted">Organize topics and optional nested subtopics inside a section.</p></div><button class="button primary" id="add-topic">+ Add topic</button></div>
+        <div class="filters"><label>Subject<select id="topic-subject-filter"></select></label><label>Section<select id="topic-section-filter"></select></label></div>
+        <div id="topics-list" class="data-list"></div>
+      </section>
+
+      <section id="tab-resources" class="tab-content hidden">
+        <div class="section-heading"><div><h2>Resources</h2><p class="muted">Add links to Google Drive, YouTube, summaries, guidelines and question sets.</p></div><button class="button primary" id="add-resource">+ Add resource</button></div>
+        <div class="filters"><label>Subject<select id="resource-subject-filter"></select></label><label>Status<select id="resource-status-filter"><option value="">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label></div>
+        <div id="resources-list" class="data-list"></div>
+      </section>
+      <p id="app-message" class="notice" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="editor-dialog" class="editor">
+    <form id="editor-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">EDIT RECORD</p><h2 id="dialog-title">Add item</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div>
+      <div id="editor-fields" class="stack"></div>
+      <div class="dialog-actions"><button type="button" class="button ghost" id="cancel-dialog">Cancel</button><button type="submit" class="button primary">Save</button></div>
+      <p id="dialog-message" class="notice" role="status"></p>
+    </form>
+  </dialog>
+  <footer>Medical Knowledge · Private administration area</footer>
+</body>
+</html>
