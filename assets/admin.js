@@ -2,7 +2,7 @@
   const $ = (s) => document.querySelector(s);
   const configKey = 'mk_supabase_public_config';
   let supabaseClient = null, currentUser = null, activeTab = 'subjects', editing = null;
-  let years = [], subjects = [], sections = [], topics = [], resources = [];
+  let years = [], subjects = [], sections = [], topics = [], resources = [], topicResourceLinks = [];
   const standardSections = [
     ['topics','Topics'],['lecture_pdf','Lecture & PDF Library'],
     ['guidelines_textbooks','Guidelines & Textbooks'],
@@ -68,11 +68,12 @@
       supabaseClient.from('subjects').select('*').order('sort_order'),
       supabaseClient.from('sections').select('*').order('sort_order'),
       supabaseClient.from('topics').select('*').order('sort_order'),
-      supabaseClient.from('resources').select('*').order('created_at',{ascending:false})
+      supabaseClient.from('resources').select('*').order('created_at',{ascending:false}),
+      supabaseClient.from('topic_resources').select('*')
     ]);
-    const names=['study years','subjects','sections','topics','resources'];
+    const names=['study years','subjects','sections','topics','resources','topic-resource links'];
     results.forEach((r,i)=>{if(r.error) throw new Error(`Could not load ${names[i]}: ${r.error.message}`);});
-    [years,subjects,sections,topics,resources]=results.map(r=>r.data||[]);
+    [years,subjects,sections,topics,resources,topicResourceLinks]=results.map(r=>r.data||[]);
     fillFilters();renderAll();
   }
   function options(items, valueFn, labelFn, placeholder='Select…'){
@@ -104,7 +105,7 @@
     const ts=$('#topic-subject-filter').value, sec=$('#topic-section-filter').value;
     renderRows('#topics-list',topics.filter(t=>(!sec||t.section_id===sec)&&(!ts||sections.find(s=>s.id===t.section_id)?.subject_id===ts)),t=>t.name,t=>sections.find(s=>s.id===t.section_id)?.name||'',openTopic,deleteTopic);
     const rs=$('#resource-subject-filter').value, status=$('#resource-status-filter').value;
-    renderRows('#resources-list',resources.filter(r=>(!rs||r.subject_id===rs)&&(!status||r.publication_status===status)),r=>r.title,r=>`${r.resource_type.toUpperCase()} · ${r.publication_status} · ${r.url}`,openResource,deleteResource);
+    renderRows('#resources-list',resources.filter(r=>(!rs||r.subject_id===rs)&&(!status||r.publication_status===status)),r=>r.title,r=>{const linked=topicResourceLinks.filter(x=>x.resource_id===r.id).map(x=>topics.find(t=>t.id===x.topic_id)?.name).filter(Boolean);return `${r.resource_type.toUpperCase()} · ${r.publication_status}${linked.length?' · Topics: '+linked.join(', '):' · No topic linked'} · ${r.url}`;},openResource,deleteResource);
   }
   function tab(name){
     activeTab=name;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
@@ -121,7 +122,7 @@
   function openEditor(title,fields,item,save){
     editing={item,save};$('#dialog-title').textContent=title;$('#editor-fields').innerHTML=fields;msg('#dialog-message');$('#editor-dialog').showModal();
   }
-  function values(){return Object.fromEntries(new FormData($('#editor-form')).entries());}
+  function values(){const v=Object.fromEntries(new FormData($('#editor-form')).entries());v.topic_ids=[...$('#editor-fields').querySelectorAll('input[name="topic_ids"]:checked')].map(x=>x.value);return v;}
   function closeEditor(){$('#editor-dialog').close();editing=null;}
   async function saveEditor(e){
     e.preventDefault();if(!editing)return;
@@ -161,12 +162,43 @@
     const f=selectField('Section','section_id',sec,item?.section_id,s=>`${subjects.find(x=>x.id===s.subject_id)?.name||''} · ${s.name}`)+`<label>Parent topic (optional)<select name="parent_topic_id"><option value="">No parent</option>${parentOpts.map(t=>`<option value="${t.id}" ${item?.parent_topic_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>`+field('Topic name','name',item?.name||'','text',true)+field('URL slug','slug',item?.slug||'','text',true)+textareaField('Description','description',item?.description)+field('Sort order','sort_order',item?.sort_order??0,'number');
     openEditor(item?'Edit topic':'Add topic',f,item,async v=>upsert('topics',{section_id:v.section_id,parent_topic_id:v.parent_topic_id||null,name:v.name.trim(),slug:(v.slug||slugify(v.name)).trim(),description:v.description||null,sort_order:Number(v.sort_order)||0},item));
   }
+  function resourceTopicChoices(sectionId, selectedIds=[]){
+    const box=$('#resource-topic-choices');
+    if(!sectionId){box.innerHTML='<p class="choice-hint">Choose a section first to see its topics.</p>';return;}
+    const available=topics.filter(t=>t.section_id===sectionId);
+    if(!available.length){box.innerHTML='<p class="choice-hint">No topics in this section yet. Create a topic in the Topics tab first.</p>';return;}
+    box.innerHTML=available.map(t=>`<label class="topic-choice"><input type="checkbox" name="topic_ids" value="${esc(t.id)}" ${selectedIds.includes(t.id)?'checked':''}><span>${esc(t.name)}</span></label>`).join('');
+  }
   function openResource(item){
-    const f=selectField('Subject','subject_id',subjects,item?.subject_id,s=>`${s.name} (${years.find(y=>y.id===s.study_year_id)?.name||''})`)+field('Resource title','title',item?.title||'','text',true)+`<label>Resource type<select name="resource_type" required>${['pdf','video','guideline','textbook','lecture','summary','mcq','crq','osce','case','infographic','other'].map(t=>`<option value="${t}" ${item?.resource_type===t?'selected':''}>${t.toUpperCase()}</option>`).join('')}</select></label>`+field('Resource URL','url',item?.url||'','url',true,'placeholder="https://"')+textareaField('Description','description',item?.description)+field('Author / source','author_or_source',item?.author_or_source||'')+field('Tags (comma separated)','tags',(item?.tags||[]).join(', '))+`<label>Publication status<select name="publication_status"><option value="draft" ${!item||item.publication_status==='draft'?'selected':''}>Draft</option><option value="published" ${item?.publication_status==='published'?'selected':''}>Published</option><option value="archived" ${item?.publication_status==='archived'?'selected':''}>Archived</option></select></label>`+field('Sort order','sort_order',item?.sort_order??0,'number');
+    const selectedSubject=item?.subject_id||$('#resource-subject-filter').value||'';
+    const linkedIds=topicResourceLinks.filter(x=>x.resource_id===item?.id).map(x=>x.topic_id);
+    const subjectField=`<label>Subject<select id="resource-subject" name="subject_id" required>${options(subjects,s=>s.id,s=>`${s.name} (${years.find(y=>y.id===s.study_year_id)?.name||''})`)}</select></label>`;
+    const sectionItems=sections.filter(s=>s.subject_id===selectedSubject);
+    const selectedSection=linkedIds.length?topics.find(t=>t.id===linkedIds[0])?.section_id||'':(item?sectionItems[0]?.id||'':'');
+    const sectionField=`<label>Section<select id="resource-section" name="resource_section_id" required>${options(sectionItems,s=>s.id,s=>s.name,'Select section')}</select></label>`;
+    const topicField=`<fieldset class="topic-picker"><legend>Topic(s)</legend><p class="choice-hint">Select one or more topics to place this resource in the right learning sections.</p><div id="resource-topic-choices"></div></fieldset>`;
+    const f=subjectField+sectionField+topicField+field('Resource title','title',item?.title||'','text',true)+`<label>Resource type<select name="resource_type" required>${['pdf','video','guideline','textbook','lecture','summary','mcq','crq','osce','case','infographic','other'].map(t=>`<option value="${t}" ${item?.resource_type===t?'selected':''}>${t.toUpperCase()}</option>`).join('')}</select></label>`+field('Resource URL','url',item?.url||'','url',true,'placeholder="https://"')+textareaField('Description','description',item?.description)+field('Author / source','author_or_source',item?.author_or_source||'')+field('Tags (comma separated)','tags',(item?.tags||[]).join(', '))+`<label>Publication status<select name="publication_status"><option value="draft" ${!item||item.publication_status==='draft'?'selected':''}>Draft</option><option value="published" ${item?.publication_status==='published'?'selected':''}>Published</option><option value="archived" ${item?.publication_status==='archived'?'selected':''}>Archived</option></select></label>`+field('Sort order','sort_order',item?.sort_order??0,'number');
     openEditor(item?'Edit resource':'Add resource',f,item,async v=>{
+      if(!v.topic_ids.length)throw new Error('Select at least one topic for this resource.');
       const payload={subject_id:v.subject_id,title:v.title.trim(),resource_type:v.resource_type,url:v.url.trim(),description:v.description||null,author_or_source:v.author_or_source||null,tags:v.tags.split(',').map(x=>x.trim()).filter(Boolean),publication_status:v.publication_status,sort_order:Number(v.sort_order)||0};
-      await upsert('resources',payload,item);
+      let resourceId;
+      if(item){await upsert('resources',payload,item);resourceId=item.id;}
+      else {const {data,error}=await supabaseClient.from('resources').insert(payload).select('id').single();if(error)throw error;resourceId=data.id;}
+      const existing=topicResourceLinks.filter(x=>x.resource_id===resourceId).map(x=>x.topic_id);
+      const addIds=v.topic_ids.filter(id=>!existing.includes(id));
+      const removeIds=existing.filter(id=>!v.topic_ids.includes(id));
+      if(addIds.length){const {error}=await supabaseClient.from('topic_resources').insert(addIds.map(topic_id=>({topic_id,resource_id:resourceId})));if(error)throw error;}
+      if(removeIds.length){const {error}=await supabaseClient.from('topic_resources').delete().eq('resource_id',resourceId).in('topic_id',removeIds);if(error)throw error;}
     });
+    $('#resource-subject').value=selectedSubject;
+    $('#resource-section').value=selectedSection;
+    resourceTopicChoices(selectedSection,linkedIds);
+    $('#resource-subject').addEventListener('change',()=>{
+      const sid=$('#resource-subject').value;
+      $('#resource-section').innerHTML=options(sections.filter(s=>s.subject_id===sid),s=>s.id,s=>s.name,'Select section');
+      resourceTopicChoices('',[]);
+    });
+    $('#resource-section').addEventListener('change',()=>resourceTopicChoices($('#resource-section').value,[]));
   }
   function deleteSubject(x){remove('subjects',x,x.name).then(loadAll);}
   function deleteSection(x){remove('sections',x,x.name).then(loadAll);}
