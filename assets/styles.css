@@ -70,3 +70,71 @@ button,a,input{touch-action:manipulation}
 @media(max-width:900px){.hero{min-height:clamp(350px,48vw,440px)}.year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hierarchy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.topbar{padding:0 16px}.hero,.search-wrap,.section,.closing-band,.browse-hero{padding-left:20px;padding-right:20px}.hero{min-height:350px}.hero-art{display:none}.year-grid,.level-grid,.specialty-grid,.resource-grid,.hierarchy-grid{grid-template-columns:minmax(0,1fr)}.browse-content{padding:24px 18px 40px}.browse-hero{padding-top:22px;padding-bottom:34px}.back-link{margin-bottom:20px}.hierarchy-card{min-height:82px}.resource-card{padding:16px}.search-field{padding:10px 12px}.search-field input{font-size:16px}.filter-toolbar{padding:13px}.type-filters button{padding:9px 12px}.back-to-top{width:46px;height:46px}}
 @media(orientation:landscape) and (max-height:600px){.hero{min-height:300px;padding-top:35px;padding-bottom:35px}.hero-art{width:220px;height:220px}.ring-one{width:210px;height:210px}.ring-two{width:165px;height:165px}.art-center{width:115px;height:115px}.browse-content{padding-top:26px}}
+
+
+/* Readability and hierarchy refinement — December 2026 */
+:root{--body-copy:15px;--small-copy:13px}
+body{font-size:16px;line-height:1.65}
+nav a,.admin-link{font-size:13px}
+.identity-copy strong{font-size:13px}
+.identity-copy small{font-size:9px}
+.eyebrow{font-size:10px;letter-spacing:2px}
+.hero-description{font-size:16px;line-height:1.8}
+.hero-button{font-size:14px;min-height:52px;padding:14px 20px}
+.search-heading>p,.section-intro,.browse-subtitle{font-size:15px;line-height:1.7}
+.search-field{min-height:58px}
+.search-field input{font-size:16px}
+.search-field kbd{font-size:10px}
+.search-hint{font-size:12px}
+.year-card strong{font-size:12px}
+.year-card small{font-size:12px}
+.specialty-grid button{font-size:15px;min-height:58px;padding:16px 20px}
+.filter-label{font-size:10px}
+.type-filters button{font-size:13px;min-height:44px;padding:10px 14px}
+.clear-filters{font-size:13px;min-height:40px}
+.active-filter{font-size:12px}
+.results-heading strong{font-size:20px}
+.results-heading span,.section-index{font-size:10px}
+.resource-type{font-size:10px}
+.resource-card h3{font-size:17px;line-height:1.55}
+.resource-card p{font-size:13px;line-height:1.7}
+.resource-tags span{font-size:11px;padding:5px 8px}
+.resource-action{font-size:14px;min-height:50px;padding:13px 16px}
+.resource-file-icon{font-size:11px;min-height:34px}
+.empty-state,.demo-disclaimer{font-size:13px;line-height:1.7}
+.back-link{font-size:14px;min-height:48px;padding:10px 16px;margin-bottom:22px}
+.hierarchy-intro{font-size:14px;line-height:1.65}
+.hierarchy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),420px));justify-content:start;justify-items:stretch;align-items:stretch;gap:16px;width:100%}
+.hierarchy-card{min-width:0;min-height:116px;padding:20px 22px}
+.hierarchy-number{font-size:25px;min-width:36px}
+.hierarchy-copy strong{font-size:17px;line-height:1.55}
+.hierarchy-copy small{font-size:13px;line-height:1.65}
+.hierarchy-arrow{font-size:22px}
+.breadcrumb-line{font-size:14px}
+.footer>p,.footer>span{font-size:12px;line-height:1.6}
+@media(max-width:900px){
+ .hero-description{font-size:15px}
+ .hierarchy-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+}
+@media(max-width:680px){
+ body{font-size:16px}
+ .identity-copy strong{font-size:11px}
+ .identity-copy small{font-size:8px}
+ nav a,.admin-link{font-size:13px}
+ .hero-description{font-size:15px}
+ .search-heading>p,.section-intro,.browse-subtitle{font-size:14px}
+ .year-card strong{font-size:12px}
+ .year-card small{font-size:12px}
+ .specialty-grid button{font-size:15px}
+ .type-filters button{font-size:13px;min-height:44px}
+ .hierarchy-grid{grid-template-columns:minmax(0,1fr)}
+ .hierarchy-card{min-height:96px;padding:16px}
+ .hierarchy-copy strong{font-size:16px}
+ .hierarchy-copy small{font-size:13px}
+ .resource-card h3{font-size:17px}
+ .resource-card p{font-size:13px}
+ .resource-action{font-size:14px;min-height:50px}
+ .back-link{font-size:13px}
+}
+/* Keep a single back control: the hero back-link is the canonical navigation control. */
+.breadcrumb-line{display:none!important}
