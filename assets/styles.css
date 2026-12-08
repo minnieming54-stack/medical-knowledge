@@ -323,3 +323,119 @@ nav a,.admin-link{font-size:14px;color:#405466}
   .year-grid{grid-template-columns:1fr}
   .year-card{min-height:175px}
 }
+
+
+/* Homepage tutorial strip: reserved space for the future walkthrough video */
+.tutorial-section{
+  background:#edf1f2;
+  border-top:1px solid #dce3e6;
+  border-bottom:1px solid #dce3e6;
+}
+.tutorial-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  align-items:center;
+  gap:42px;
+  padding-top:42px;
+  padding-bottom:42px;
+}
+.tutorial-copy h2{
+  margin:0 0 14px;
+  max-width:480px;
+  color:#18344e;
+  font:400 clamp(26px,3vw,36px)/1.3 var(--serif);
+}
+.tutorial-intro{
+  max-width:490px;
+  margin:0;
+  color:#405466;
+  font-size:16px;
+  line-height:1.75;
+}
+.tutorial-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+  color:#405466;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+}
+.tutorial-play-mark{
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:#18344e;
+  color:#fff;
+  font-size:10px;
+}
+.tutorial-status{
+  padding:6px 9px;
+  border:1px solid #c6d0d5;
+  border-radius:3px;
+  color:#526575;
+  letter-spacing:.7px;
+}
+.tutorial-player{
+  overflow:hidden;
+  border:1px solid rgba(24,52,78,.18);
+  border-radius:9px;
+  background:#18344e;
+  box-shadow:0 9px 25px rgba(19,42,61,.12);
+}
+.tutorial-player-art{
+  min-height:230px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  color:#fff;
+  background:
+    linear-gradient(135deg,rgba(16,43,65,.9),rgba(31,70,94,.82)),
+    radial-gradient(circle at 75% 25%,rgba(210,183,137,.28),transparent 32%),
+    linear-gradient(45deg,#18344e,#456477);
+}
+.tutorial-play-button{
+  display:grid;
+  place-items:center;
+  width:58px;
+  height:58px;
+  padding-left:4px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:50%;
+  color:#18344e;
+  background:#e2cca5;
+  font-size:19px;
+  opacity:.95;
+}
+.tutorial-player-art strong{
+  color:#fff;
+  font:400 23px/1.35 var(--serif);
+}
+.tutorial-player-art small{
+  color:#e3eaf0;
+  font-size:14px;
+}
+.tutorial-player-caption{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:13px 17px;
+  border-top:1px solid rgba(255,255,255,.2);
+  color:#e5edf1;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.1px;
+}
+@media(max-width:760px){
+  .tutorial-layout{grid-template-columns:1fr;gap:22px;padding:34px 20px}
+  .tutorial-player-art{min-height:190px}
+  .tutorial-copy h2{font-size:28px}
+  .tutorial-intro{font-size:16px}
+}
