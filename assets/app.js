@@ -37,7 +37,17 @@ function renderHome(){
  const note=document.querySelector(".demo-disclaimer");if(note)note.textContent="Showing published resources from the live Medical Knowledge database.";
 }
 function renderBrowse(){
- const kind=params.get("kind"),value=params.get("value"),all=normalizeResources();let title="Resource collection",subtitle="Explore published learning resources.",rows=[];
+ const kind=params.get("kind"),value=params.get("value"),all=normalizeResources();
+ const backLink=document.getElementById("pageBackLink");
+ if(backLink){
+  let backHref="index.html#years",backLabel="Back to study years";
+  if(kind==="subject"){const sub=db.subjects.find(s=>s.slug===value||s.id===value);const yr=db.years.find(y=>y.id===sub?.study_year_id);backHref=yr?`browse.html?kind=year&value=${yr.year_number}`:"index.html#years";backLabel=yr?`Back to Year ${yr.year_number}`:"Back to study years";}
+  else if(kind==="section"){const sec=db.sections.find(s=>s.id===value),sub=db.subjects.find(s=>s.id===sec?.subject_id);backHref=sub?`browse.html?kind=subject&value=${encodeURIComponent(sub.slug)}`:"index.html#years";backLabel=sub?`Back to ${sub.name}`:"Back to subject";}
+  else if(kind==="topic"){const top=db.topics.find(t=>t.id===value),sec=db.sections.find(s=>s.id===top?.section_id),sub=db.subjects.find(s=>s.id===sec?.subject_id);backHref=sec?`browse.html?kind=section&value=${sec.id}`:"index.html#years";backLabel=sec?`Back to ${sec.name}`:"Back to section";}
+  else if(kind==="specialty"){backHref="index.html#specialties";backLabel="Back to specialties";}
+  else if(kind==="year"){backHref="index.html#years";backLabel="Back to study years";}
+  backLink.href=backHref;backLink.textContent=`← ${backLabel}`;
+ }let title="Resource collection",subtitle="Explore published learning resources.",rows=[];
  const grid=document.getElementById("browseGrid"),count=document.getElementById("browseCount"),empty=document.getElementById("browseEmpty"),search=document.getElementById("browseSearch"),tools=document.querySelector(".browse-tools");let type="all";
  const year=kind==="year"?db.years.find(y=>String(y.year_number)===value):null;
  const subject=kind==="subject"?db.subjects.find(s=>s.slug===value||s.id===value):null;
@@ -57,5 +67,11 @@ function renderBrowse(){
  function render(){const q=search.value.trim().toLowerCase();const filtered=sortByOrder(rows).filter(r=>(type==="all"||r.type===type)&&[r.title,r.description,r.topic,r.type,r.author_or_source,...r.specialties,...(r.tags||[])].join(" ").toLowerCase().includes(q));grid.innerHTML=filtered.map(card).join("");count.textContent=`${filtered.length} published resources`;empty.hidden=filtered.length>0;document.querySelectorAll("[data-browse-type]").forEach(b=>b.classList.toggle("active",b.dataset.browseType===type));}
  document.getElementById("browseTypes").addEventListener("click",e=>{const b=e.target.closest("[data-browse-type]");if(b){type=b.dataset.browseType;render();}});search.addEventListener("input",render);render();const note=document.querySelector(".demo-disclaimer");if(note)note.textContent="Only published resources from the live database are shown.";
 }
-async function start(){const toggle=document.getElementById("navToggle");if(toggle)toggle.addEventListener("click",()=>document.getElementById("navigation").classList.toggle("open"));document.querySelectorAll("#navigation a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navigation").classList.remove("open")));const y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();try{await loadDatabase();if(pageKind==="browse")renderBrowse();else renderHome();}catch(err){loadError=err.message||String(err);console.error("Medical Knowledge data load failed:",err);showLoadError(pageKind==="browse"?"browseGrid":"resourceGrid");}}
+function setupBackToTop(){
+ const button=document.getElementById("backToTop");if(!button)return;
+ const update=()=>button.classList.toggle("visible",window.scrollY>420);
+ window.addEventListener("scroll",update,{passive:true});
+ button.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));update();
+}
+async function start(){setupBackToTop();const toggle=document.getElementById("navToggle");if(toggle)toggle.addEventListener("click",()=>document.getElementById("navigation").classList.toggle("open"));document.querySelectorAll("#navigation a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navigation").classList.remove("open")));const y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();try{await loadDatabase();if(pageKind==="browse")renderBrowse();else renderHome();}catch(err){loadError=err.message||String(err);console.error("Medical Knowledge data load failed:",err);showLoadError(pageKind==="browse"?"browseGrid":"resourceGrid");}}
 start();
