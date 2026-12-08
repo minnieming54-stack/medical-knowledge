@@ -84,10 +84,10 @@
         <button class="clear-filters" id="clearFilters">Clear filters ×</button>
       </div>
       <div class="active-filters" id="activeFilters"></div>
-      <div class="results-heading"><strong id="resultCount">Resources</strong><span>DEMO COLLECTION</span></div>
+      <div class="results-heading"><strong id="resultCount">Resources</strong><span>LIVE COLLECTION</span></div>
       <div class="resource-grid" id="resourceGrid"></div>
       <p class="empty-state" id="emptyState" hidden>No resources found. Try changing your search or filters.</p>
-      <p class="demo-disclaimer">Sample records are illustrative placeholders. Verified learning materials and source links can be added to the collection as they are curated.</p>
+      <p class="demo-disclaimer">Published learning materials are loaded from the live Medical Knowledge database.</p>
     </div>
   </section>
 
@@ -102,6 +102,8 @@
   <p>For educational purposes. Always verify clinical information against current guidelines and authoritative sources.</p>
   <span>© <span id="year"></span> Medical Knowledge</span>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/supabase-config.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
