@@ -24,17 +24,18 @@
 </header>
 
 <main id="home">
-  <section class="hero">
+  <section class="hero hero-editorial">
     <div class="hero-content">
-      <p class="eyebrow">A CURATED SPACE FOR MEDICAL EDUCATION</p>
-      <h1>Explore. Learn.<br><em>Practice.</em></h1>
-      <p class="hero-description">Your central library for medical knowledge, clinical learning and academic resources — organized around the way medical students learn.</p>
-      <a class="hero-button" href="#library">Explore the library <span>→</span></a>
+      <p class="eyebrow">THE ACADEMIC MEDICAL LIBRARY</p>
+      <h1>Learn medicine.<br><em>One step at a time.</em></h1>
+      <p class="hero-description">A practical library for every stage of medical school — from foundational sciences to clinical learning and exam preparation.</p>
+      <a class="hero-button" href="#years">Browse study years <span>→</span></a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
-      <div class="art-center"><span>MK</span><small>LEARN · UNDERSTAND · PRACTICE</small></div>
-      <div class="art-caption">MEDICAL<br>KNOWLEDGE</div>
+    <div class="hero-note" aria-label="Medical learning library">
+      <span class="hero-note-kicker">MEDICAL KNOWLEDGE</span>
+      <strong>Knowledge<br>for the next step.</strong>
+      <span class="hero-note-rule"></span>
+      <small>LEARN · UNDERSTAND · PRACTICE</small>
     </div>
   </section>
 
@@ -44,24 +45,33 @@
     <div class="search-hint">Try a topic, specialty, study year or resource format.</div>
   </section>
 
-  <section class="visual-discovery section" aria-label="Explore medical learning areas">
-    <div class="section-head"><div><p class="eyebrow">DISCOVER MEDICAL KNOWLEDGE</p><h2>Explore your learning journey</h2><p class="section-intro">Find clinical learning, foundational science and exam preparation in one place.</p></div><span class="section-index">FEATURED AREAS</span></div>
-    <div class="visual-card-grid">
-      <a class="visual-card visual-card-clinical" href="#specialties"><span class="visual-card-shade"></span><span class="visual-card-copy"><small>CLINICAL LEARNING</small><strong>From symptoms<br>to clinical decisions</strong><span class="visual-card-link">Explore specialties <b>→</b></span></span></a>
-      <a class="visual-card visual-card-science" href="#years"><span class="visual-card-shade"></span><span class="visual-card-copy"><small>MEDICAL SCIENCES</small><strong>Build knowledge<br>step by step</strong><span class="visual-card-link">Browse study years <b>→</b></span></span></a>
-      <a class="visual-card visual-card-exam" href="#library"><span class="visual-card-shade"></span><span class="visual-card-copy"><small>EXAM PREPARATION</small><strong>Practice with<br>purpose</strong><span class="visual-card-link">Explore resources <b>→</b></span></span></a>
+  <section class="library-section" id="library">
+    <div class="section">
+      <div class="section-head"><div><p class="eyebrow">BROWSE THE COLLECTION</p><h2>Explore the library</h2><p class="section-intro">Find published learning materials and filter by resource format.</p></div><span class="section-index">03 / RESOURCES</span></div>
+      <div class="filter-toolbar">
+        <div class="filter-label">RESOURCE TYPE</div>
+        <div class="type-filters" id="typeFilters">
+          <button class="active" data-type="all">All</button><button data-type="pdf">PDF</button><button data-type="video">Video</button><button data-type="guideline">Guideline</button><button data-type="textbook">Textbook</button><button data-type="lecture">Lecture</button><button data-type="case">Case</button><button data-type="osce">OSCE</button><button data-type="mcq">MCQ</button><button data-type="infographic">Infographic</button>
+        </div>
+        <button class="clear-filters" id="clearFilters">Clear filters ×</button>
+      </div>
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="results-heading"><strong id="resultCount">Resources</strong><span>LIVE COLLECTION</span></div>
+      <div class="resource-grid" id="resourceGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No resources found. Try changing your search or filters.</p>
+      <p class="demo-disclaimer">Published learning materials are loaded from the live Medical Knowledge database.</p>
     </div>
   </section>
 
   <section class="section" id="years">
     <div class="section-head"><div><p class="eyebrow">FOLLOW YOUR CURRICULUM</p><h2>Browse by study year</h2><p class="section-intro">Open a dedicated collection for each year of medical school.</p></div><span class="section-index">01 / STUDY YEARS</span></div>
     <div class="year-grid" id="yearGrid">
-      <button class="year-card" data-year="1"><span>01</span><strong>YEAR 1</strong><small>Foundations</small></button>
-      <button class="year-card" data-year="2"><span>02</span><strong>YEAR 2</strong><small>Preclinical learning</small></button>
-      <button class="year-card" data-year="3"><span>03</span><strong>YEAR 3</strong><small>Clinical transition</small></button>
-      <button class="year-card" data-year="4"><span>04</span><strong>YEAR 4</strong><small>Clinical practice</small></button>
-      <button class="year-card" data-year="5"><span>05</span><strong>YEAR 5</strong><small>Advanced clinical</small></button>
-      <button class="year-card" data-year="6"><span>06</span><strong>YEAR 6</strong><small>Preparation for practice</small></button>
+      <button class="year-card year-card-1" data-year="1"><span class="year-number">01</span><strong>YEAR 1</strong><small>Foundations</small><span class="year-card-arrow" aria-hidden="true">→</span></button>
+      <button class="year-card year-card-2" data-year="2"><span class="year-number">02</span><strong>YEAR 2</strong><small>Preclinical learning</small><span class="year-card-arrow" aria-hidden="true">→</span></button>
+      <button class="year-card year-card-3" data-year="3"><span class="year-number">03</span><strong>YEAR 3</strong><small>Clinical transition</small><span class="year-card-arrow" aria-hidden="true">→</span></button>
+      <button class="year-card year-card-4" data-year="4"><span class="year-number">04</span><strong>YEAR 4</strong><small>Clinical practice</small><span class="year-card-arrow" aria-hidden="true">→</span></button>
+      <button class="year-card year-card-5" data-year="5"><span class="year-number">05</span><strong>YEAR 5</strong><small>Advanced clinical</small><span class="year-card-arrow" aria-hidden="true">→</span></button>
+      <button class="year-card year-card-6" data-year="6"><span class="year-number">06</span><strong>YEAR 6</strong><small>Preparation for practice</small><span class="year-card-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
 
@@ -79,24 +89,6 @@
       <button data-specialty="Radiology">Radiology <span>→</span></button>
       <button data-specialty="Anesthesiology">Anesthesiology <span>→</span></button>
       <button data-specialty="Basic Sciences">Basic Sciences <span>→</span></button>
-    </div>
-  </section>
-
-  <section class="library-section" id="library">
-    <div class="section">
-      <div class="section-head"><div><p class="eyebrow">ONE COLLECTION · MANY WAYS TO EXPLORE</p><h2>Resource library</h2><p class="section-intro">Explore the complete collection and filter by resource format.</p></div><span class="section-index">03 / RESOURCES</span></div>
-      <div class="filter-toolbar">
-        <div class="filter-label">RESOURCE TYPE</div>
-        <div class="type-filters" id="typeFilters">
-          <button class="active" data-type="all">All</button><button data-type="pdf">PDF</button><button data-type="video">Video</button><button data-type="guideline">Guideline</button><button data-type="textbook">Textbook</button><button data-type="lecture">Lecture</button><button data-type="case">Case</button><button data-type="osce">OSCE</button><button data-type="mcq">MCQ</button><button data-type="infographic">Infographic</button>
-        </div>
-        <button class="clear-filters" id="clearFilters">Clear filters ×</button>
-      </div>
-      <div class="active-filters" id="activeFilters"></div>
-      <div class="results-heading"><strong id="resultCount">Resources</strong><span>LIVE COLLECTION</span></div>
-      <div class="resource-grid" id="resourceGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>No resources found. Try changing your search or filters.</p>
-      <p class="demo-disclaimer">Published learning materials are loaded from the live Medical Knowledge database.</p>
     </div>
   </section>
 
