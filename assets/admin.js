@@ -4,9 +4,16 @@
   let supabaseClient = null, currentUser = null, activeTab = 'subjects', editing = null;
   let years = [], subjects = [], sections = [], topics = [], resources = [], topicResourceLinks = [];
   const standardSections = [
-    ['topics','Topics'],['lecture_pdf','Lecture & PDF Library'],
+    ['topics','Topics'],
     ['guidelines_textbooks','Guidelines & Textbooks'],
     ['question_bank','Question Bank & Exam Preparation']
+  ];
+  const initialSections = [
+    {name:'Topics',slug:'topics',section_kind:'standard',standard_key:'topics',sort_order:1},
+    {name:'Case-based Learning',slug:'case-based-learning',section_kind:'custom',standard_key:null,sort_order:2},
+    {name:'Clinical Conference',slug:'clinical-conference',section_kind:'custom',standard_key:null,sort_order:3},
+    {name:'Guidelines & Textbooks',slug:'guidelines-textbooks',section_kind:'standard',standard_key:'guidelines_textbooks',sort_order:4},
+    {name:'Question Bank & Exam Preparation',slug:'question-bank-exam-preparation',section_kind:'standard',standard_key:'question_bank',sort_order:5}
   ];
   const esc = (v='') => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const slugify = (s='') => s.toLowerCase().trim().replace(/[^a-z0-9ก-๙]+/g,'-').replace(/^-|-$/g,'');
@@ -101,9 +108,9 @@
     const yf=$('#subject-year-filter').value;
     renderRows('#subjects-list',subjects.filter(s=>!yf||s.study_year_id===yf),s=>s.name,s=>`${years.find(y=>y.id===s.study_year_id)?.name||''} · ${s.slug}`,openSubject,deleteSubject);
     const sf=$('#section-subject-filter').value;
-    renderRows('#sections-list',sections.filter(s=>!sf||s.subject_id===sf),s=>s.name, s=>`${subjects.find(x=>x.id===s.subject_id)?.name||''} · ${s.section_kind==='standard'?'Standard':'Custom'}`,openSection,deleteSection);
+    renderRows('#sections-list',sections.filter(s=>!sf||s.subject_id===sf).sort((a,b)=>(Number(a.sort_order)||0)-(Number(b.sort_order)||0)),s=>`${String(s.sort_order??0).padStart(2,'0')} · ${s.name}`, s=>`${subjects.find(x=>x.id===s.subject_id)?.name||''} · ${s.section_kind==='standard'?'Standard':'Custom'} · Display order ${s.sort_order??0}`,openSection,deleteSection);
     const ts=$('#topic-subject-filter').value, sec=$('#topic-section-filter').value;
-    renderRows('#topics-list',topics.filter(t=>(!sec||t.section_id===sec)&&(!ts||sections.find(s=>s.id===t.section_id)?.subject_id===ts)),t=>t.name,t=>sections.find(s=>s.id===t.section_id)?.name||'',openTopic,deleteTopic);
+    renderRows('#topics-list',topics.filter(t=>(!sec||t.section_id===sec)&&(!ts||sections.find(s=>s.id===t.section_id)?.subject_id===ts)).sort((a,b)=>(Number(a.sort_order)||0)-(Number(b.sort_order)||0)),t=>`${String(t.sort_order??0).padStart(2,'0')} · ${t.name}`,t=>`${sections.find(s=>s.id===t.section_id)?.name||''} · Display order ${t.sort_order??0}`,openTopic,deleteTopic);
     const rs=$('#resource-subject-filter').value, status=$('#resource-status-filter').value;
     renderRows('#resources-list',resources.filter(r=>(!rs||r.subject_id===rs)&&(!status||r.publication_status===status)),r=>r.title,r=>{const linked=topicResourceLinks.filter(x=>x.resource_id===r.id).map(x=>topics.find(t=>t.id===x.topic_id)?.name).filter(Boolean);return `${r.resource_type.toUpperCase()} · ${r.publication_status}${linked.length?' · Topics: '+linked.join(', '):' · No topic linked'} · ${r.url}`;},openResource,deleteResource);
   }
@@ -142,7 +149,7 @@
       await upsert('subjects',payload,item);
       if(!item){
         const {data,error}=await supabaseClient.from('subjects').select('id').eq('study_year_id',payload.study_year_id).eq('slug',payload.slug).single();if(error)throw error;
-        const rows=standardSections.map(([key,name],i)=>({subject_id:data.id,name,slug:key,section_kind:'standard',standard_key:key,sort_order:i+1}));
+        const rows=initialSections.map(section=>({subject_id:data.id,...section}));
         const ins=await supabaseClient.from('sections').insert(rows);if(ins.error)throw ins.error;
       }
     });

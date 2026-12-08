@@ -24,3 +24,23 @@
 .subject-detail-links{margin:12px 0 24px}
 @media(max-width:1000px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.subject-card{min-height:120px;padding:18px}}
 @media(max-width:620px){.subject-grid{grid-template-columns:1fr;gap:11px}.subject-card{min-height:92px;padding:17px}.subject-card-copy strong{font-size:15px}}
+
+/* Friendlier resource actions and ordered learning hierarchy */
+.resource-card{border-radius:8px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.resource-card:hover{transform:translateY(-2px);border-color:#c6b28e;box-shadow:0 8px 24px #18344e10}
+.resource-file-icon{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 7px;border-radius:5px;background:#f0f3f3;color:var(--navy);font-size:9px;font-weight:700;letter-spacing:.4px}
+.resource-footer{justify-content:stretch;margin-top:18px}
+.resource-action{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 13px;background:var(--navy);border:1px solid var(--navy);border-radius:5px;color:#fff!important;text-decoration:none;font-size:11px;font-weight:700;transition:background .18s ease}
+.resource-action:hover{background:var(--navy2)}
+.resource-action span{font-size:15px;color:#e0c99f}
+.hierarchy-intro{font-size:11px;color:var(--muted);margin:0 0 14px}
+.hierarchy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hierarchy-card{display:flex;align-items:center;gap:15px;min-height:88px;padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);transition:border-color .18s,transform .18s,box-shadow .18s}
+.hierarchy-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 7px 20px #18344e0d}
+.hierarchy-number{font:22px var(--serif);color:var(--gold);min-width:29px}
+.hierarchy-copy{display:grid;gap:4px;flex:1;min-width:0}
+.hierarchy-copy strong{font:14px/1.45 var(--serif);color:var(--navy)}
+.hierarchy-copy small{font-size:10px;color:var(--muted);line-height:1.5}
+.hierarchy-arrow{font-size:19px;color:var(--gold)}
+.breadcrumb-line{margin:0 0 18px}.breadcrumb-line a{font-size:11px;color:var(--navy);text-decoration:none}.breadcrumb-line a:hover{text-decoration:underline}
+@media(max-width:620px){.hierarchy-grid{grid-template-columns:1fr}.hierarchy-card{min-height:80px;padding:14px}}
